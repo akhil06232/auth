@@ -98,10 +98,18 @@ export function StudentModal({ open, onOpenChange, student }: StudentModalProps)
   });
 
   const onSubmit = (data: InsertStudent) => {
+    // Ensure enrollmentDate is properly formatted
+    const formattedData = {
+      ...data,
+      enrollmentDate: data.enrollmentDate instanceof Date 
+        ? data.enrollmentDate 
+        : new Date(data.enrollmentDate)
+    };
+    
     if (student) {
-      updateMutation.mutate(data);
+      updateMutation.mutate(formattedData);
     } else {
-      createMutation.mutate(data);
+      createMutation.mutate(formattedData);
     }
   };
 

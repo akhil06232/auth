@@ -42,7 +42,7 @@ export default function Signup() {
   const onSubmit = async (data: SignupRequest) => {
     setIsLoading(true);
     try {
-      await signup(data.email, data.password, data.confirmPassword, data.name, data.role);
+      await signup(data.email, data.password, data.confirmPassword, data.name, data.role || "student");
     } catch (error: any) {
       toast({
         title: "Registration failed",

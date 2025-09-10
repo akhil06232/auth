@@ -47,6 +47,7 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id,
+      role: insertUser.role || "student",
       createdAt: new Date(),
     };
     this.users.set(id, user);
@@ -70,6 +71,7 @@ export class MemStorage implements IStorage {
     const student: Student = { 
       ...insertStudent, 
       id,
+      bio: insertStudent.bio || null,
       createdAt: new Date(),
     };
     this.students.set(id, student);

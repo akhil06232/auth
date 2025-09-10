@@ -158,7 +158,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/students", authenticateToken, requireAdmin, async (req, res) => {
     try {
-      const studentData = insertStudentSchema.parse(req.body);
+      // Transform date strings to Date objects before validation
+      const requestData = {
+        ...req.body,
+        enrollmentDate: req.body.enrollmentDate ? new Date(req.body.enrollmentDate) : new Date()
+      };
+      
+      const studentData = insertStudentSchema.parse(requestData);
       const student = await storage.createStudent(studentData);
       res.status(201).json(student);
     } catch (error) {
@@ -172,7 +178,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put("/api/students/:id", authenticateToken, requireAdmin, async (req, res) => {
     try {
       const { id } = req.params;
-      const updates = req.body;
+      let updates = req.body;
+      
+      // Transform date strings to Date objects if present
+      if (updates.enrollmentDate) {
+        updates = {
+          ...updates,
+          enrollmentDate: new Date(updates.enrollmentDate)
+        };
+      }
+      
       const student = await storage.updateStudent(id, updates);
       
       if (!student) {
